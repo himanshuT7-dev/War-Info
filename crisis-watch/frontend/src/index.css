@@ -380,14 +380,7 @@ body,
 
 /* ── Tension Arcs ── */
 .tension-arc {
-  animation: tension-dash 20s linear infinite;
   filter: drop-shadow(0 0 4px rgba(255, 43, 43, 0.4));
-}
-
-@keyframes tension-dash {
-  to {
-    stroke-dashoffset: -100;
-  }
 }
 
 .tension-node {
