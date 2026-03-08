@@ -80,6 +80,10 @@ function MapLegend() {
                         <div className="w-3 h-3 rounded-full bg-[#00e676]" />
                         <span className="text-[var(--color-text-secondary)]">Shelter / Aid</span>
                     </div>
+                    <div className="flex items-center gap-2">
+                        <div className="w-4 h-0" style={{ borderTop: '2px dashed #ff7b00', opacity: 0.8 }} />
+                        <span className="text-[var(--color-text-secondary)]">Tension Arc</span>
+                    </div>
                 </div>
             )}
         </div>
