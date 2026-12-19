@@ -164,10 +164,10 @@ export default function EvacuationTools({ selectedRegion }) {
                                     value={manualLocation}
                                     onChange={e => setManualLocation(e.target.value)}
                                     placeholder="City, address, or place name..."
-                                    className="input-field flex-1"
+                                    className="input-field flex-1 min-w-0"
                                     id="manual-location-input"
                                 />
-                                <button type="submit" className="px-4 rounded-lg bg-[var(--color-accent)] text-black font-bold text-sm hover:opacity-90 transition-opacity">
+                                <button type="submit" className="shrink-0 px-4 rounded-lg bg-[var(--color-accent)] text-black font-bold text-sm hover:opacity-90 transition-opacity">
                                     Go
                                 </button>
                             </form>

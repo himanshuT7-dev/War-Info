@@ -18,17 +18,17 @@ import { REGIONS } from './utils/regionBounds';
 
 function calculateGlobalThreat(reports = [], disasters = []) {
     if (!reports.length && !disasters.length) return { level: 'LOW' };
-    let score = reports.length * 2 + disasters.length * 5;
+    let score = Math.min(40, reports.length * 1.5) + Math.min(25, disasters.length * 3);
     reports.forEach(r => {
         const t = (r.title || '').toLowerCase();
-        if (t.includes('killed') || t.includes('massacre')) score += 10;
-        else if (t.includes('attack') || t.includes('airstrike')) score += 7;
-        else if (t.includes('conflict') || t.includes('violence')) score += 5;
+        if (t.includes('killed') || t.includes('massacre') || t.includes('war')) score += 4;
+        else if (t.includes('attack') || t.includes('airstrike') || t.includes('strike')) score += 3;
+        else if (t.includes('conflict') || t.includes('violence') || t.includes('invasion')) score += 2;
     });
-    const norm = Math.min(100, score / Math.max(1, reports.length));
-    if (norm >= 60) return { level: 'CRITICAL' };
-    if (norm >= 40) return { level: 'HIGH' };
-    if (norm >= 20) return { level: 'MODERATE' };
+    const norm = Math.min(100, Math.round(score));
+    if (norm >= 75) return { level: 'CRITICAL' };
+    if (norm >= 50) return { level: 'HIGH' };
+    if (norm >= 25) return { level: 'MODERATE' };
     return { level: 'LOW' };
 }
 
@@ -64,7 +64,7 @@ export default function App() {
     const { news, loading: newsLoading } = useNews(selectedRegion);
     const { tensions, loading: tensionsLoading } = useTensions();
     const { events: acledEvents, loading: acledLoading } = useACLED(region, settings);
-    const { cyberEvents, loading: cyberLoading } = useCyber(region);
+    const { events: cyberEvents, loading: cyberLoading } = useCyber(selectedRegion);
 
     const filteredReports = useMemo(() => {
         let list = reports;

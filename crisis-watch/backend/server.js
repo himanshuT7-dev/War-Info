@@ -10,6 +10,7 @@ const newsRoutes = require('./routes/news');
 const countryDataRoutes = require('./routes/countryData');
 const tensionsRoutes = require('./routes/tensions');
 const cyberRoutes = require('./routes/cyber');
+const acledRoutes = require('./routes/acled');
 
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -27,6 +28,7 @@ app.use('/api/news', newsRoutes);
 app.use('/api/countries', countryDataRoutes);
 app.use('/api/tensions', tensionsRoutes);
 app.use('/api/cyber', cyberRoutes);
+app.use('/api/acled', acledRoutes);
 
 app.get('/api/health', (req, res) => {
     res.json({ status: 'ok', timestamp: new Date().toISOString() });

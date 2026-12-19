@@ -112,9 +112,9 @@ export default function CrisisMap({
                 attributionControl={false}
             >
                 <TileLayer
-                    url="https://cartodb-basemaps-a.global.ssl.fastly.net/dark_all/{z}/{x}/{y}{r}.png"
-                    attribution='&copy; <a href="https://carto.com/">CARTO</a>'
-                    detectRetina={true}
+                    url="https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}"
+                    attribution='Tiles &copy; Esri &mdash; Esri, DeLorme, NAVTEQ'
+                    maxZoom={16}
                 />
                 <MapUpdater center={center} zoom={zoom} />
 
@@ -122,10 +122,6 @@ export default function CrisisMap({
 
                 {layers.heatmap && (
                     <HeatmapLayer events={acledEvents} />
-                )}
-
-                {layers.cyber && (
-                    <CyberLayer events={cyberEvents} visible={layers.cyber} />
                 )}
 
                 {layers.strikes !== false && (

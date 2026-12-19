@@ -19,17 +19,17 @@ const REGION_ICONS = {
 
 function calculateRegionThreat(reports = [], disasters = []) {
     if (!reports.length && !disasters.length) return { level: 'LOW', color: '#00e676', score: 0 };
-    let score = reports.length * 2 + disasters.length * 5;
+    let score = Math.min(40, reports.length * 1.5) + Math.min(25, disasters.length * 3);
     reports.forEach(r => {
         const t = (r.title || '').toLowerCase();
-        if (t.includes('killed') || t.includes('massacre')) score += 10;
-        else if (t.includes('attack') || t.includes('airstrike')) score += 7;
-        else if (t.includes('conflict') || t.includes('violence')) score += 5;
+        if (t.includes('killed') || t.includes('massacre') || t.includes('war')) score += 4;
+        else if (t.includes('attack') || t.includes('airstrike') || t.includes('strike')) score += 3;
+        else if (t.includes('conflict') || t.includes('violence') || t.includes('invasion')) score += 2;
     });
-    const norm = Math.min(100, score / Math.max(1, reports.length));
-    if (norm >= 60) return { level: 'CRITICAL', color: '#ff2b2b', score: norm };
-    if (norm >= 40) return { level: 'HIGH', color: '#ff7b00', score: norm };
-    if (norm >= 20) return { level: 'MODERATE', color: '#ff7b00', score: norm };
+    const norm = Math.min(100, Math.round(score));
+    if (norm >= 75) return { level: 'CRITICAL', color: '#ff2b2b', score: norm };
+    if (norm >= 50) return { level: 'HIGH', color: '#ff7b00', score: norm };
+    if (norm >= 25) return { level: 'MODERATE', color: '#ff7b00', score: norm };
     return { level: 'LOW', color: '#00e676', score: norm };
 }
 
